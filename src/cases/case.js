@@ -2,21 +2,36 @@
 import '../shared/layout.js'
 import './case.css'
 
-// cover: one full-width key visual instead of the three-shot gallery; the meta then runs in a row underneath.
-export const caseHero = ({ titleZh, titleEn, images = [], cover, meta }) => `
+// cover: one full-width key visual instead of the three-shot gallery (巨匠, per its Figma frame):
+// Chinese title large, English + short facts on one line under it, then a grey panel holding the
+// visual and the meta in two columns.
+const metaItem = (m) => `<div><dt>${m.label}</dt><dd>${m.value.join('<br />')}</dd></div>`
+export const caseHero = ({ titleZh, titleEn, images = [], cover, meta, facts = [], metaCols }) => cover ? `
+  <section class="case-hero case-hero--cover" id="top">
+    <div class="shell case-shell">
+      <h1 class="case-title case-title--zh-first rise">
+        <span class="case-title-zh">${titleZh}</span>
+        <span class="case-title-sub">
+          <span class="case-title-en">${titleEn}</span>
+          ${facts.map((f) => `<span class="case-fact">${f.label}<span>${f.value}</span></span>`).join('')}
+        </span>
+      </h1>
+      <div class="case-hero-body case-hero-body--cover reveal">
+        <figure class="case-cover"><img src="${cover.src}" alt="${cover.alt}" /></figure>
+        <div class="case-meta-cols">
+          ${(metaCols || [meta]).map((col) => `<dl class="case-meta">${col.map(metaItem).join('')}</dl>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+` : `
   <section class="case-hero" id="top">
     <div class="shell case-shell">
       <h1 class="case-title rise">
         <span class="case-title-en">${titleEn}</span>
         <span class="case-title-zh">${titleZh}</span>
       </h1>
-      ${cover ? `
-      <div class="case-hero-body case-hero-body--cover reveal">
-        <figure class="case-cover"><img src="${cover.src}" alt="${cover.alt}" /></figure>
-        <dl class="case-meta case-meta--row">
-          ${meta.map((m) => `<div><dt>${m.label}</dt><dd>${m.value.join('<br />')}</dd></div>`).join('')}
-        </dl>
-      </div>` : `
+      ${`
       <div class="case-hero-body reveal">
         <div class="case-gallery">
           ${images.map((img) => `

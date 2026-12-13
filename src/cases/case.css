@@ -38,22 +38,26 @@
 }
 .case-meta dd { font: var(--weight-regular) var(--text-body-m) / var(--leading-lead) var(--font-body); }
 
-/* Cover hero: one key visual across the panel (x150–1290), meta in a row below */
-.case-hero-body--cover { display: block; padding: 0; background: none; }
-.case-cover { margin: 0; overflow: hidden; background: var(--color-bg-surface); }
-.case-cover img { display: block; width: 100%; aspect-ratio: 1140 / 382; object-fit: cover; }
-.case-meta--row {
-  display: grid; grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; gap: var(--space-4);
-  margin-top: var(--space-5); padding-inline: var(--case-panel-outset) var(--space-4);
-}
+/* Cover hero (巨匠, from its Figma frame): big Chinese title, English + facts on one line,
+   then a grey panel (x150–1290) with the visual inset 6px and the meta in two columns */
+.case-title--zh-first .case-title-zh { font: var(--weight-black) var(--text-case-title) / 1.1 var(--font-body); }
+.case-title-sub { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-5); row-gap: 4px; }
+.case-title--zh-first .case-title-en { font: var(--weight-bold) var(--text-h3) / 1.4 var(--font-display); }
+.case-fact { display: inline-flex; gap: 8px; color: var(--color-text-muted); font: var(--weight-regular) var(--text-h3) / 1.4 var(--font-display); }
+.case-hero-body--cover { display: block; padding: 6px 6px var(--space-4); background: var(--color-bg-surface); }
+.case-cover { margin: 0; overflow: hidden; background: var(--color-bg-default); }
+.case-cover img { display: block; width: 100%; aspect-ratio: 1129 / 376; object-fit: cover; }
+.case-meta-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-5); margin-top: var(--space-4); padding-inline: 47px var(--space-4); }
+.case-meta-cols .case-meta { display: grid; gap: var(--space-2); padding: 0; }
+.case-meta-cols dt { color: var(--color-text-muted); }
+.case-meta-cols dd { color: var(--color-text-secondary); }
 
 @media (max-width: 1024px) {
   .case-shell { padding-left: 0; }
   .case-hero-body { grid-template-columns: 1fr; row-gap: var(--space-6); margin-inline: 0; padding-inline: var(--space-4); border-radius: var(--radius-card); }
   .case-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); padding-right: 0; }
-  .case-hero-body--cover { padding: 0; border-radius: 0; }
-  .case-cover { border-radius: var(--radius-card); }
-  .case-meta--row { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 0; }
+  .case-hero-body--cover { padding: 6px 6px var(--space-4); }
+  .case-meta-cols { padding-inline: var(--space-3); }
 }
 
 @media (max-width: 800px) {
@@ -63,8 +67,9 @@
   .case-gallery { grid-template-columns: 1fr 1fr; }
   .case-shot--square { grid-column: 1 / -1; aspect-ratio: auto; height: var(--case-shot-height); }
   .case-meta { grid-template-columns: 1fr; }
-  .case-meta--row { grid-template-columns: 1fr 1fr; }
-  .case-cover img { aspect-ratio: 16 / 10; object-position: 51% 50%; } /* phones: crop in, keeping both laptop and phone */
+  .case-meta-cols { grid-template-columns: 1fr; gap: var(--space-3); }
+  .case-title--zh-first .case-title-en, .case-fact { font-size: var(--text-body-l); }
+  .case-cover img { aspect-ratio: 1129 / 376; object-position: center; } /* phones: show the whole key visual, laptop and both phones */
 }
 
 /* ----- Body: sticky TOC + sections (content column x 510, 603 wide) ----- */
