@@ -48,9 +48,11 @@
 .case-cover { margin: 0; overflow: hidden; background: var(--color-bg-default); }
 .case-cover img { display: block; width: 100%; aspect-ratio: 1129 / 376; object-fit: cover; }
 .case-meta-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-5); margin-top: var(--space-4); padding-inline: 47px var(--space-4); }
-.case-meta-cols .case-meta { display: grid; gap: var(--space-2); padding: 0; }
-.case-meta-cols dt { color: var(--color-text-muted); }
-.case-meta-cols dd { color: var(--color-text-secondary); }
+/* Figma: label and value on the same line, one size, one grey; extra value lines align under the value */
+.case-meta-cols .case-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 0; align-content: start; }
+.case-meta-cols .case-meta > div { display: contents; }
+.case-meta-cols dt, .case-meta-cols dd { margin: 0; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-l) / 1.55 var(--font-body); }
+.case-meta-cols dt { font-weight: var(--weight-medium); }
 
 @media (max-width: 1024px) {
   .case-shell { padding-left: 0; }
@@ -67,7 +69,8 @@
   .case-gallery { grid-template-columns: 1fr 1fr; }
   .case-shot--square { grid-column: 1 / -1; aspect-ratio: auto; height: var(--case-shot-height); }
   .case-meta { grid-template-columns: 1fr; }
-  .case-meta-cols { grid-template-columns: 1fr; gap: var(--space-3); }
+  .case-meta-cols { grid-template-columns: 1fr; gap: 6px; }
+  .case-meta-cols dt, .case-meta-cols dd { font-size: var(--text-body-m); }
   .case-title--zh-first .case-title-en, .case-fact { font-size: var(--text-body-l); }
   .case-cover img { aspect-ratio: 1129 / 376; object-position: center; } /* phones: show the whole key visual, laptop and both phones */
 }
