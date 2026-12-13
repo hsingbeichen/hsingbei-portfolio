@@ -36,8 +36,8 @@ const sections = [
     id: 'home', num: '02', zh: '首頁：從拼貼到系統', toc: '首頁', en: 'HOMEPAGE',
     content: `
       ${lead('舊版首頁把所有資訊都放了上來；新版先解決「找行程」，再用一致的區塊模式，帶著使用者往下逛。')}
-      <div class="case-grid case-grid--2 case-grid--even" style="--even-ratio: 436 / 662">
-        ${caseScroll({ src: `${img}/home-before.png`, alt: '改版前的巨匠旅遊首頁', caption: '改版前' })}
+      <div class="case-grid case-grid--2 case-grid--even" style="--even-ratio: 1200 / 1608">
+        ${caseScroll({ src: `${img}/home-before.jpg`, alt: '改版前的巨匠旅遊首頁', caption: '改版前' })}
         ${caseScroll({ src: `${img}/home-after-desktop.jpg`, alt: '改版後的巨匠旅遊首頁（電腦版）', caption: '改版後' })}
       </div>
       ${text('舊版首頁 Banner 尺寸、風格不一，區塊沒有主次，圖上文字密集，也沒顧及手機使用者。我參與過局部調整，發現修補無法根治，與主管討論後決定從架構重新規劃，改成電腦與手機都能用的 RWD 版本。')}
@@ -70,22 +70,22 @@ const sections = [
       ${steps(['大館：地區', '小館：子地區', '行程頁'])}
       ${caseLabel('大館：改版前 → 改版後 REGION PAGE')}
       <div class="case-grid case-grid--2" style="align-items: start">
-        ${caseScroll({ src: `${img}/pages-region-before.png`, alt: '大館改版前（東歐）', caption: '改版前' })}
+        ${caseScroll({ src: `${img}/pages-region-before.jpg`, alt: '大館改版前（東歐）', caption: '改版前' })}
         ${caseScroll({ src: `${img}/pages-region-after.jpg`, alt: '大館改版後（東歐）', caption: '改版後' })}
       </div>
       ${text('拿掉塞滿主題 Banner 的左側欄，改成單欄，電腦與手機才能共用同一套結構。篩選從一排難點的小勾選框，改成「篩選地區（可複選）」的膠囊按鈕，選中即填色，手指也點得準。')}
       ${text('列表分成三層：行程名稱加粗、紅字亮點、價格放大並靠右對齊，掃一眼就能比價。促銷仍保留在「熱門推薦」輪播，但不再壓過搜尋，業務要的曝光與使用者要的找行程兩邊都顧到。')}
       ${caseLabel('小館：子地區頁 AREA PAGE')}
       <div class="case-grid" style="grid-template-columns: minmax(0, 1fr) 160px; align-items: start">
-        ${caseScroll({ src: `${img}/pages-area-desktop.png`, alt: '小館（克羅埃西亞・巴爾幹）電腦版', caption: '電腦版' })}
-        ${phone(`${img}/pages-area-mobile.png`, '小館（克羅埃西亞・巴爾幹）手機版')}
+        ${caseScroll({ src: `${img}/pages-area-desktop.jpg`, alt: '小館（克羅埃西亞・巴爾幹）電腦版', caption: '電腦版' })}
+        ${phone(`${img}/pages-area-mobile.jpg`, '小館（克羅埃西亞・巴爾幹）手機版')}
       </div>
       ${text('左側標出所在地區與「更多相鄰旅遊專區」，可以直接跳到鄰近的子地區；行程卡片以色塊標籤區分巨匠旅遊、珍藏旅遊、新視界假期等旗下品牌。')}
       ${caseLabel('行程頁：特色內頁 改版前 → 改版後 TOUR PAGE')}
       <div class="case-grid" style="grid-template-columns: 160px minmax(0, 1fr) 160px; align-items: start">
-        ${phone(`${img}/pages-trip-before.png`, '改版前的行程特色內頁（整張長圖）')}
-        ${caseScroll({ src: `${img}/pages-trip-desktop.png`, alt: '改版後行程頁（電腦版）', caption: '改版後（電腦版）' })}
-        ${phone(`${img}/pages-trip-mobile.png`, '改版後行程頁（手機版）')}
+        ${phone(`${img}/pages-trip-before.jpg`, '改版前的行程特色內頁（整張長圖）')}
+        ${caseScroll({ src: `${img}/pages-trip-desktop.jpg`, alt: '改版後行程頁（電腦版）', caption: '改版後（電腦版）' })}
+        ${phone(`${img}/pages-trip-mobile.jpg`, '改版後行程頁（手機版）')}
       </div>
       ${text('改版前，行程的特色介紹是一整張設計好的長圖：文字做在圖裡，手機上只能縮小看、搜尋引擎讀不到，每次修改都得重新出圖。')}
       ${text('改版後拆成可重複使用的區塊：出發日曆與價格、航班資訊、行程地圖、特別企劃影片、行程重點、景點介紹卡片，文字都是真正的網頁文字，手機上自動改為單欄。延續首頁的區塊化構想，線控可以依行程內容多寡新增或減少區塊，不必每次重新設計整張圖。')}
@@ -119,7 +119,7 @@ const sections = [
       ${caseLabel('三品牌 LOGO 調整過程與定案 LOGO REFINE')}
       <div class="case-grid" style="grid-template-columns: minmax(0, 428fr) minmax(0, 157fr); align-items: start">
         ${caseMedia({ src: `${img}/brand-logo-versions.png`, alt: '三品牌 LOGO 版本演進與配色', ratio: '428 / 312', fit: 'contain', caption: '調整過程' })}
-        ${caseMedia({ src: `${img}/brand-logo-final.png`, alt: '三品牌 LOGO 定案', ratio: '157 / 126', fit: 'contain', caption: '定案' })}
+        ${caseMedia({ src: `${img}/brand-logo-final.jpg`, alt: '珍藏旅遊與新視界假期 LOGO 定案規範', ratio: '1200 / 1763', fit: 'contain', caption: '定案' })}
       </div>
       ${caseLabel('子品牌網站：珍藏旅遊 SUB-BRAND SITE')}
       <p class="gt-sub-lead">沿用巨匠的版面系統，只換品牌色與內容就能上線。</p>
@@ -130,7 +130,7 @@ const sections = [
       </div>
       <p class="gt-sub-kicker">在同一套系統上，為珍藏的內容做的調整</p>
       <div class="gt-sub">
-        <figure class="gt-sub-page"><img src="${img}/brand-treasure-tab-01.png" alt="珍藏旅遊官網（電腦版）" loading="lazy" /><figcaption>電腦版</figcaption></figure>
+        <figure class="gt-sub-page"><img src="${img}/brand-treasure-tab-01.jpg" alt="珍藏旅遊官網（電腦版）" loading="lazy" /><figcaption>電腦版</figcaption></figure>
         <div class="gt-sub-notes">
           <div class="gt-sub-note">
             <p class="gt-sub-title">Tab 收納兩種優惠區塊</p>
@@ -141,7 +141,7 @@ const sections = [
             <p class="gt-sub-text">主視覺下方用 Tab 切換「貼心好禮」與「早鳥優惠」，兩種優惠共用同一塊版位，首頁不會越來越長，手機上也更好滑。</p>
           </div>
         </div>
-        <figure class="gt-sub-phone"><img src="${img}/brand-treasure-mobile.png" alt="珍藏旅遊官網（手機版）" loading="lazy" /><figcaption>手機版</figcaption></figure>
+        <figure class="gt-sub-phone"><img src="${img}/brand-treasure-mobile.jpg" alt="珍藏旅遊官網（手機版）" loading="lazy" /><figcaption>手機版</figcaption></figure>
         <div class="gt-sub-note gt-sub-note--wide">
           <p class="gt-sub-title">用顏色區分地區</p>
           <div class="gt-sub-pair">
@@ -159,13 +159,13 @@ const sections = [
       ${lead('同一套頁首、表單、卡片與頁尾，也延伸到會員、產品專頁與服務頁面。')}
       <div class="case-grid case-grid--3 case-thumbs">
         ${[
-          ['member-join', '加入會員'],
-          ['forgot-password', '忘記密碼'],
-          ['mini-tour', '兩人成行（設計稿示意）'],
-          ['air-ticket', '國際機票（設計稿示意）'],
-          ['corporate-desktop', '企業專區'],
-          ['order-desktop', '我的訂單'],
-        ].map(([f, t]) => caseMedia({ src: `${img}/more-${f}.png`, alt: t, ratio: '4 / 3', caption: t })).join('')}
+          ['member-join.jpg', '加入會員'],
+          ['forgot-password.png', '忘記密碼'],
+          ['mini-tour.png', '兩人成行（設計稿示意）'],
+          ['air-ticket.png', '國際機票（設計稿示意）'],
+          ['corporate-desktop.jpg', '企業專區'],
+          ['order-desktop.jpg', '我的訂單'],
+        ].map(([f, t]) => caseMedia({ src: `${img}/more-${f}`, alt: t, ratio: '4 / 3', caption: t })).join('')}
       </div>
       <div class="case-more-link">
         ${text('同時期的 DM、雜誌與社群廣告等平面作品，收錄在首頁的「其他作品」。')}
