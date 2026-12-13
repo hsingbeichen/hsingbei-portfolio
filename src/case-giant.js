@@ -1,6 +1,7 @@
 import { BASE, IMG, BACK_WORK, header, footer, initLayout, pillInner } from './shared/layout.js'
 import { text, lead, caseHero, caseBody, caseLabel, caseMedia, caseScroll, caseCompare, casePager, initCaseToc } from './cases/case.js'
 import { pagerFor } from './shared/works.js'
+import { initLightbox } from './cases/lightbox.js'
 
 const img = `${IMG}/giant`
 
@@ -197,3 +198,5 @@ document.querySelector('#app').innerHTML = `
 
 initLayout()
 initCaseToc()
+// 更多頁面: click a thumbnail to see the whole page large; ←/→ steps through the six
+initLightbox(['#more .case-thumbs .case-media-frame > img'])
