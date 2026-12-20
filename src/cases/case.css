@@ -438,16 +438,22 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 /* Artisan Tour: rule overlay on a hero banner (safe text zone + mobile crop) */
 /* 巨匠 boxes (Figma): a dark tab label on top of an outlined box; captions get a short bar */
 .gt-tabbox { margin-top: var(--space-5); }
-.gt-tab { display: inline-block; padding: 4px 11px; border-radius: 4px 4px 0 0; background: var(--color-accent-dark); color: #FFFFFF; font: var(--weight-medium) var(--text-caption) / 16px var(--font-body); }
+.gt-tab { display: inline-block; padding: 4px 11px; border-radius: 4px 4px 0 0; background: var(--color-accent-dark); color: #FFFFFF; font: var(--weight-regular) var(--text-caption) / 16px var(--font-body); }
 .gt-box { display: grid; gap: var(--space-3); padding: 12px; border: 1px solid var(--color-text-muted); border-radius: 3px; }
 .gt-tab + .gt-box { border-top-left-radius: 0; }
 .gt-box--fill { border-color: transparent; background: var(--color-bg-surface); }
 .gt-box .case-grid, .gt-box .case-media { margin-top: 0; }
 .gt-fig { margin: 0; }
 .gt-fig img { display: block; width: 100%; height: auto; }
-.gt-box figcaption, .gt-sub figcaption { display: flex; align-items: center; gap: 6px; margin-top: calc(var(--space-1) + 5px); /* 9px: a little air under the picture */ color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption) / 1.4 var(--font-body); }
+.gt-box figcaption, .gt-sub figcaption { display: flex; align-items: center; gap: 6px; margin-top: calc(var(--space-1) + 5px); /* 9px: a little air under the picture */ color: var(--color-text-muted); font: var(--weight-regular) var(--text-caption) / 1.4 var(--font-body); }
 .gt-box figcaption::before, .gt-sub figcaption::before { content: ''; flex: none; width: 2px; height: 12px; border-radius: 2px; background: var(--color-text-muted); }
-.gt-box-title { color: var(--color-accent-dark); font: var(--weight-bold) var(--text-body-m) / 1.4 var(--font-body); }
+.gt-box-title { color: var(--color-accent-dark); font: var(--weight-medium) var(--text-body-m) / 1.4 var(--font-body); }
+/* Figma: lockups in their own thin frame, DM footers floating on the grey, captions on one row */
+.gt-lockups { display: grid; grid-template-columns: minmax(0, 370fr) minmax(0, 540fr); grid-template-rows: auto auto; column-gap: 40px; }
+.gt-lockups > .gt-fig { display: contents; }
+.gt-lockups img { grid-row: 1; align-self: center; mix-blend-mode: multiply; } /* white backgrounds drop onto the grey */
+.gt-lockups > .gt-fig:first-child img { padding: 12% 10%; border: 1px solid var(--color-border-default); box-sizing: border-box; }
+.gt-lockups figcaption { grid-row: 2; }
 .gt-box-text { padding-inline: 8px; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-s) / 1.7 var(--font-body); }
 .gt-box .gt-rwd-pair { margin-top: 0; }
 /* Figma: pictures centred on one row, both captions together on the bottom row, a dark chevron between */
@@ -485,7 +491,7 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 .gt-sec-phone { left: 84.080%; top: 5.602%; width: 11.940%; height: 87.137%; }
 .gt-sec-note--tab { left: 36.153%; top: 4.357%; width: 45.108%; }
 .gt-sec-note--color { left: 36.153%; top: 55.602%; width: 45.108%; }
-.gt-sec-title { color: var(--color-accent-dark); font: var(--weight-bold) 15px / 22px var(--font-body); }
+.gt-sec-title { color: var(--color-accent-dark); font: var(--weight-medium) 15px / 22px var(--font-body); }
 .gt-sec-text { color: var(--color-text-secondary); font: var(--weight-medium) 10.5px / 14px var(--font-body); }
 .gt-sec-shots { left: 36.153%; top: 15.560%; width: 45.108%; height: 39.627%; display: grid; align-content: start; gap: 1.660%; padding: 3.112% 2.819% 0; border: 1px solid var(--color-text-muted); background: var(--color-bg-surface); box-sizing: border-box; }
 .gt-sec-shots img { height: auto; aspect-ratio: 236 / 82; }

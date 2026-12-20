@@ -137,16 +137,16 @@ const sections = [
       ${text('原本計畫重新設計三個品牌的 LOGO，後來公司高層決定換個方向，最後改為重整規範：2019 年先為巨匠旅遊 LOGO 整理出基本比例、中英文字體與色彩規範（CMYK、RGB、色碼與 Pantone），再以同樣的邏輯整理珍藏旅遊與新視界假期，並延伸到 DM 公版等應用，讓三個品牌各自可辨識，放在一起又看得出是同一個家族。')}
       ${tabBox('巨匠旅遊 LOGO 規範 BRAND GUIDE', fig(`${img}/brand-logo-guide.jpg`, '巨匠旅遊 LOGO 規範：比例、字體與色彩'), { fill: true })}
       ${tabBox('三品牌 LOGO 調整過程與定案 LOGO REFINE', `
-        <p class="gt-box-title">調整與定案</p>
+        <p class="gt-box-title">1. 調整與定案</p>
         <div class="case-grid" style="grid-template-columns: minmax(0, 388fr) minmax(0, 182fr); align-items: start">
           ${fig(`${img}/brand-logo-versions.jpg`, '三品牌 LOGO 版本演進與配色', '調整過程')}
           ${fig(`${img}/brand-logo-final.jpg`, '珍藏旅遊與新視界假期 LOGO 定案規範', '定案')}
         </div>
       `, { fill: true })}
       ${tabBox('標準組合與應用 LOGO SYSTEM', `
-        <p class="gt-box-title">規範與應用</p>
-        <div class="case-grid" style="grid-template-columns: minmax(0, 223fr) minmax(0, 327fr); align-items: center">
-          ${fig(`${img}/brand-lockups.jpg`, '凱旋旅行社、巨匠旅遊、珍藏旅遊、新視界假期的標準組合', '各品牌的標準組合規範', 'background:#fff')}
+        <p class="gt-box-title">2. 規範與應用</p>
+        <div class="gt-lockups">
+          ${fig(`${img}/brand-lockups.jpg`, '凱旋旅行社、巨匠旅遊、珍藏旅遊、新視界假期的標準組合', '各品牌的標準組合規範')}
           ${fig(`${img}/brand-dm-footers.jpg`, '三個品牌的 DM 版尾', 'DM 版尾的品牌規範')}
         </div>
       `, { fill: true })}
