@@ -503,7 +503,11 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 .gt-sec-line { background: var(--color-text-muted); }
 .gt-sec-line--1 { left: 32.670%; top: 23.859%; width: 3.483%; height: 1px; }
 .gt-sec-line--2 { left: 28.524%; top: 75.726%; width: 7.629%; height: 1px; }
-.gt-sec-line--3 { left: 77.032%; top: 64.627%; width: 7.048%; height: 13.485%; background: none; border: solid var(--color-text-muted); border-width: 0 0 1px 1px; transform: scaleX(-1); }
+.gt-sec-line--3 { left: 77.032%; top: 31.639%; width: 7.048%; height: 46.473%; background: none; }
+/* Step line as in Figma: out of the card, up, then into the phone's matching 西歐 bar */
+.gt-sec-line--3::before, .gt-sec-line--3::after { content: ''; position: absolute; border: 0 solid var(--color-text-muted); }
+.gt-sec-line--3::before { left: 0; bottom: 0; width: 79%; height: 100%; border-width: 0 1px 1px 0; box-sizing: border-box; }
+.gt-sec-line--3::after { left: 79%; right: 0; top: 0; border-top-width: 1px; }
 .gt-sec-cap { display: flex; align-items: center; gap: 6px; top: 94.606%; color: var(--color-text-secondary); font: var(--weight-medium) 12px / 17px var(--font-body); }
 .gt-sec-cap::before { content: ''; width: 1.5px; height: 12px; border-radius: 2px; background: var(--color-text-muted); }
 .gt-sec-cap--web { left: 2.322%; }
