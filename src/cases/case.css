@@ -489,7 +489,7 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 .gt-sec-text { color: var(--color-text-secondary); font: var(--weight-medium) 10.5px / 14px var(--font-body); }
 .gt-sec-shots { left: 36.153%; top: 15.560%; width: 45.108%; height: 39.627%; display: grid; align-content: start; gap: 1.660%; padding: 3.112% 2.819% 0; border: 1px solid var(--color-text-muted); background: var(--color-bg-surface); box-sizing: border-box; }
 .gt-sec-shots img { height: auto; aspect-ratio: 236 / 82; }
-.gt-sec-card { background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-border-default), 0 2px 6px rgb(0 0 0 / 0.08); }
+.gt-sec-card { background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-border-default); } /* thin edge only, no drop shadow */
 .gt-sec-card--a { left: 36.153%; top: 70.332%; width: 16.750%; height: 22.407%; }
 .gt-sec-card--a img { position: absolute; left: 9.901%; top: 4.630%; width: 80.198%; height: 89.815%; object-position: left bottom; }
 .gt-sec-card--b { left: 56.385%; top: 73.237%; width: 20.730%; height: 19.502%; }
