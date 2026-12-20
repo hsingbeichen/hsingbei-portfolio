@@ -451,7 +451,8 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 .gt-box-text { padding-inline: 8px; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-s) / 1.7 var(--font-body); }
 .gt-box .gt-rwd-pair { margin-top: 0; }
 /* Figma: pictures centred on one row, both captions together on the bottom row, a dark chevron between */
-.gt-rwd-pair > .gt-rwd-arrow--chevron { color: var(--color-accent-dark); font: var(--weight-regular) 44px / 1 var(--font-display); }
+.gt-rwd-pair > .gt-rwd-arrow--chevron { display: grid; place-items: center; color: var(--color-accent-dark); } /* rounded stroke chevron, as in Figma */
+.gt-rwd-arrow--chevron svg { display: block; }
 @media (min-width: 801px) {
   .gt-box .gt-rwd-pair { grid-template-rows: auto auto; row-gap: 0; padding-top: var(--space-2); }
   .gt-box .gt-rwd-pair > figure { display: contents; }

@@ -32,7 +32,7 @@ const rwdBox = (note, d, m, cols = '') => tabBox('', `
   <p class="gt-box-text">${note}</p>
   <div class="gt-rwd-pair"${cols ? ` style="grid-template-columns: ${cols}"` : ''}>
     ${fig(`${img}/${d}`, `${note.split('：')[0]}（電腦版）`, '網頁版')}
-    <span class="gt-rwd-arrow gt-rwd-arrow--chevron" aria-hidden="true">›</span>
+    <span class="gt-rwd-arrow gt-rwd-arrow--chevron" aria-hidden="true"><svg width="18" height="32" viewBox="0 0 18 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10 12L4 28" /></svg></span>
     ${fig(`${img}/${m}`, `${note.split('：')[0]}（手機版）`, '手機版')}
   </div>
 `)
