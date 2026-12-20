@@ -171,9 +171,9 @@ const sections = [
           <div class="gt-sub-note">
             <p class="gt-sub-title">用顏色區分地區</p>
             <p class="gt-sub-text">每個地區對應一個顏色：電腦版標在行程卡片的角落，手機版改成整條色帶當作分段，往下滑時一眼就知道換到下一個地區。</p>
-            <div class="gt-sub-pair">
-              <img style="object-position: left bottom" src="${img}/brand-treasure-color-card.jpg" alt="電腦版：行程卡片角落的地區色塊" loading="lazy" />
-              <img src="${img}/brand-treasure-color-band.jpg" alt="手機版：整條地區色帶" loading="lazy" />
+            <div class="gt-sub-cards">
+              <img class="gt-sub-card gt-sub-card--desktop" src="${img}/brand-treasure-color-card.jpg" alt="電腦版：行程卡片角落的地區色塊" loading="lazy" />
+              <img class="gt-sub-card gt-sub-card--mobile" src="${img}/brand-treasure-color-band.jpg" alt="手機版：整條地區色帶" loading="lazy" />
             </div>
           </div>
         </div>
