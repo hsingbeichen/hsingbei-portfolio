@@ -445,11 +445,22 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 .gt-box .case-grid, .gt-box .case-media { margin-top: 0; }
 .gt-fig { margin: 0; }
 .gt-fig img { display: block; width: 100%; height: auto; }
-.gt-box figcaption, .gt-sub figcaption { display: flex; align-items: center; gap: 6px; margin-top: var(--space-1); color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption) / 1.4 var(--font-body); }
+.gt-box figcaption, .gt-sub figcaption { display: flex; align-items: center; gap: 6px; margin-top: calc(var(--space-1) + 5px); /* 9px: a little air under the picture */ color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption) / 1.4 var(--font-body); }
 .gt-box figcaption::before, .gt-sub figcaption::before { content: ''; flex: none; width: 2px; height: 12px; border-radius: 2px; background: var(--color-text-muted); }
 .gt-box-title { color: var(--color-accent-dark); font: var(--weight-bold) var(--text-body-m) / 1.4 var(--font-body); }
 .gt-box-text { padding-inline: 8px; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-s) / 1.7 var(--font-body); }
 .gt-box .gt-rwd-pair { margin-top: 0; }
+/* Figma: pictures centred on one row, both captions together on the bottom row, a dark chevron between */
+.gt-rwd-pair > .gt-rwd-arrow--chevron { color: var(--color-accent-dark); font: var(--weight-regular) 44px / 1 var(--font-display); }
+@media (min-width: 801px) {
+  .gt-box .gt-rwd-pair { grid-template-rows: auto auto; row-gap: 0; padding-top: var(--space-2); }
+  .gt-box .gt-rwd-pair > figure { display: contents; }
+  .gt-box .gt-rwd-pair img { grid-row: 1; align-self: center; }
+  .gt-box .gt-rwd-pair figcaption { grid-row: 2; margin-top: var(--space-4); }
+  .gt-box .gt-rwd-pair > figure:first-of-type > * { grid-column: 1; }
+  .gt-box .gt-rwd-pair > .gt-rwd-arrow { grid-column: 2; grid-row: 1; }
+  .gt-box .gt-rwd-pair > figure:last-of-type > * { grid-column: 3; }
+}
 /* 工作流程: phase name, then that phase's numbered steps */
 .gt-flow { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
 .gt-flow-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; }

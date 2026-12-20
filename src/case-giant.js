@@ -28,11 +28,11 @@ const flow = (phases) => `
   </div>
 `
 // RWD：框內上方一段說明，下面電腦版 → 手機版
-const rwdBox = (note, d, m) => tabBox('', `
+const rwdBox = (note, d, m, cols = '') => tabBox('', `
   <p class="gt-box-text">${note}</p>
-  <div class="gt-rwd-pair">
+  <div class="gt-rwd-pair"${cols ? ` style="grid-template-columns: ${cols}"` : ''}>
     ${fig(`${img}/${d}`, `${note.split('：')[0]}（電腦版）`, '網頁版')}
-    <span class="gt-rwd-arrow" aria-hidden="true">→</span>
+    <span class="gt-rwd-arrow gt-rwd-arrow--chevron" aria-hidden="true">›</span>
     ${fig(`${img}/${m}`, `${note.split('：')[0]}（手機版）`, '手機版')}
   </div>
 `)
@@ -125,7 +125,7 @@ const sections = [
     content: `
       ${lead('RWD 不是把電腦版縮小，而是重新規劃屬於手機的操作方式。')}
       ${rwdBox('主題企劃的首頁區塊呈現：網頁版以 Tab 的方式區分類型，每個類型用三個企劃做主打；手機版則改成左右滑動', 'rwd-theme-desktop.jpg', 'rwd-theme-mobile.jpg')}
-      ${rwdBox('熱門國家：網頁版以公司熱賣的程度做順序規劃，後台依設計的版面讓各線控可以自行規劃區塊的比重及順序分配；手機版以清單式的方式整齊列出，讓使用者可以清楚點選', 'rwd-hot-desktop.jpg', 'rwd-menu-mobile.jpg')}
+      ${rwdBox('熱門國家：網頁版以公司熱賣的程度做順序規劃，後台依設計的版面讓各線控可以自行規劃區塊的比重及順序分配；手機版以清單式的方式整齊列出，讓使用者可以清楚點選', 'rwd-hot-desktop.jpg', 'rwd-menu-mobile.jpg', 'minmax(0, 945fr) auto minmax(0, 317fr)')}
       ${rwdBox('篩選：一排標籤，改成兩個下拉選單', 'rwd-filter-desktop.jpg', 'rwd-filter-mobile.jpg')}
     `,
   },
