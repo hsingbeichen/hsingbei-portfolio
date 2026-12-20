@@ -157,27 +157,28 @@ const sections = [
         <span class="gt-rwd-arrow" aria-hidden="true">→</span>
         <figure><img src="${img}/brand-compare-treasure.jpg" alt="珍藏旅遊官網首頁" loading="lazy" /><figcaption><b class="gt-dot" style="--c:#3b1f6b"></b>珍藏旅遊</figcaption></figure>
       </div>
-      <div class="gt-sub">
-        <figure class="gt-sub-page"><img src="${img}/brand-treasure-tab-01.jpg" alt="珍藏旅遊官網（電腦版）" loading="lazy" /><figcaption>網頁版</figcaption></figure>
-        <div class="gt-sub-notes">
-          <div class="gt-sub-note">
-            <p class="gt-sub-title">Tab 收納兩種優惠區塊</p>
-            <p class="gt-sub-text">主視覺下方用 Tab 切換「貼心好禮」與「早鳥優惠」，兩種優惠共用同一塊版位，不把首頁拉長。</p>
-            <div class="gt-sub-shots">
-              <img src="${img}/brand-treasure-tab-gifts.jpg" alt="貼心好禮分頁展開" loading="lazy" />
-              <img src="${img}/brand-treasure-tab-earlybird.jpg" alt="早鳥優惠分頁展開" loading="lazy" />
-            </div>
-          </div>
-          <div class="gt-sub-note">
-            <p class="gt-sub-title">用顏色區分地區</p>
-            <p class="gt-sub-text">每個地區對應一個顏色：電腦版標在行程卡片的角落，手機版改成整條色帶當作分段，往下滑時一眼就知道換到下一個地區。</p>
-            <div class="gt-sub-cards">
-              <img class="gt-sub-card gt-sub-card--desktop" src="${img}/brand-treasure-color-card.jpg" alt="電腦版：行程卡片角落的地區色塊" loading="lazy" />
-              <img class="gt-sub-card gt-sub-card--mobile" src="${img}/brand-treasure-color-band.jpg" alt="手機版：整條地區色帶" loading="lazy" />
-            </div>
-          </div>
+      <div class="gt-sec">
+        <img class="gt-sec-page" src="${img}/brand-treasure-tab-01.jpg" alt="珍藏旅遊官網（電腦版）" loading="lazy" />
+        <img class="gt-sec-phone" src="${img}/brand-treasure-mobile.jpg" alt="珍藏旅遊官網（手機版）" loading="lazy" />
+        <div class="gt-sec-note gt-sec-note--tab">
+          <p class="gt-sec-title">Tab 收納兩種優惠區塊</p>
+          <p class="gt-sec-text">主視覺下方用 Tab 切換「貼心好禮」與「早鳥優惠」，兩種優惠共用同一塊版位，不把首頁拉長。</p>
         </div>
-        <figure class="gt-sub-phone"><img src="${img}/brand-treasure-mobile.jpg" alt="珍藏旅遊官網（手機版）" loading="lazy" /><figcaption>手機版</figcaption></figure>
+        <div class="gt-sec-shots">
+          <img src="${img}/brand-treasure-tab-gifts.jpg" alt="貼心好禮分頁展開" loading="lazy" />
+          <img src="${img}/brand-treasure-tab-earlybird.jpg" alt="早鳥優惠分頁展開" loading="lazy" />
+        </div>
+        <div class="gt-sec-note gt-sec-note--color">
+          <p class="gt-sec-title">用顏色區分地區</p>
+          <p class="gt-sec-text">每個地區對應一個顏色：電腦版標在行程卡片的角落，手機版改成整條色帶當作分段，往下滑時一眼就知道換到下一個地區。</p>
+        </div>
+        <div class="gt-sec-card gt-sec-card--a"><img src="${img}/brand-treasure-color-card.jpg" alt="電腦版：行程卡片角落的地區色塊" loading="lazy" /></div>
+        <div class="gt-sec-card gt-sec-card--b"><img src="${img}/brand-treasure-color-band.jpg" alt="手機版：整條地區色帶" loading="lazy" /></div>
+        <i class="gt-sec-line gt-sec-line--1" aria-hidden="true"></i>
+        <i class="gt-sec-line gt-sec-line--2" aria-hidden="true"></i>
+        <i class="gt-sec-line gt-sec-line--3" aria-hidden="true"></i>
+        <p class="gt-sec-cap gt-sec-cap--web">網頁版</p>
+        <p class="gt-sec-cap gt-sec-cap--m">手機版</p>
       </div>
     `,
   },
