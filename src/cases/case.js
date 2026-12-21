@@ -198,7 +198,7 @@ export const casePager = ({ prev, next }) => {
   <nav class="shell case-shell case-pager-wrap" aria-label="其他作品">
     <div class="case-next">
       ${link(next, 'case-next-card', `
-        <span class="case-next-cover"${next.coverColor ? ` style="background:${next.coverColor}"` : ''}>${next.cover && !next.coverColor ? `<img src="${next.cover}" alt="" loading="lazy" />` : ''}</span>
+        <span class="case-next-cover"${next.coverColor ? ` style="background:${next.coverColor}"` : ''}>${next.coverColor ? (next.coverLogo ? `<img class="case-next-logo" src="${next.coverLogo}" alt="" loading="lazy" />` : '') : next.cover ? `<img src="${next.cover}" alt="" loading="lazy" />` : ''}</span>
         <span class="case-next-text">
           <span class="case-pager-label">NEXT PROJECT — P.${next.num}</span>
           <span class="case-next-title">${next.title}${next.href ? '<svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h24M18 5l10 10-10 10" /></svg>' : soon}</span>
