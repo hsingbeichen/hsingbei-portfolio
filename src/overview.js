@@ -13,7 +13,7 @@ const nav = [
 
 // Proof numbers: every figure here is from the resume or confirmed by Hsingbei
 const stats = [
-  { value: '9+', unit: '年', label: '視覺設計經驗', note: '從平面、廣告到網站與前端' },
+  { value: '10', unit: '年', label: '視覺設計經驗', note: '從平面、廣告到網站與前端' },
   { value: '80–85%', label: '巨匠官網架構仍在線上', note: '改版多年後仍沿用', href: `${BASE}#works` },
   { value: '1 → 30+', label: '一組元件延展的尺寸', note: '樂淘活動視覺，每月 5–6 檔' },
   { value: '4', unit: '個市場', label: '台・港・馬・新', note: '跨境電商的節奏與規模' },
@@ -143,7 +143,7 @@ document.querySelector('#app').innerHTML = `
             <h3>學歷</h3>
             <p>佛光大學 產品媒體設計系</p>
             <h3>經歷</h3>
-            <p>〔草稿〕9 年多的視覺設計經驗，從平面、活動視覺一路做到網站介面與前端實作。曾任巨匠旅遊視覺設計主任，與行銷主管一起改版官網，這套架構至今仍保留 80–85%；也帶領過 4–6 人的設計團隊。現在在樂淘負責 4 個市場的活動視覺，用 Figma 元件把製作系統化，並直接修改 Vue 模板與 CSS 做設計還原。</p>
+            <p>〔草稿〕10 年的視覺設計經驗，從平面、活動視覺一路做到網站介面與前端實作。曾任巨匠旅遊視覺設計主任，與行銷主管一起改版官網，這套架構至今仍保留 80–85%；也帶領過 4–6 人的設計團隊。現在在樂淘負責 4 個市場的活動視覺，用 Figma 元件把製作系統化，並直接修改 Vue 模板與 CSS 做設計還原。</p>
           </div>
           <dl class="ov-skills">
             ${skills.map((s) => `<div><dt>${s.group}</dt><dd>${s.items}</dd></div>`).join('')}
