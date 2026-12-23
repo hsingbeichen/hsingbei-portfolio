@@ -68,14 +68,6 @@ const sections = [
           ${caseScroll({ src: `${img}/home-after-desktop.jpg`, alt: '改版後的巨匠旅遊首頁（電腦版）', caption: '改版後（可在框內捲動）' })}
         </div>
       `)}
-      ${tabBox('設計過程 FROM DRAFT TO FINAL', `
-        <div class="case-grid case-grid--3" style="align-items: start">
-          ${caseScroll({ src: `${img}/home-draft-01.jpg`, alt: '首頁改版過程稿 1', caption: '過程稿 1' })}
-          ${caseScroll({ src: `${img}/home-draft-02.jpg`, alt: '首頁改版過程稿 2', caption: '過程稿 2' })}
-          ${caseScroll({ src: `${img}/home-draft-03.jpg`, alt: '首頁改版後期版（主題企劃）', caption: '後期版（主題企劃）' })}
-        </div>
-        <p class="gt-box-text">改版過程中留下的三個版本，可在框內捲動比較：版面在與主管、高層的討論中逐步調整，才走到上面的定稿。</p>
-      `)}
       ${text('舊版首頁 Banner 尺寸、風格不一，區塊沒有主次，圖上文字密集，也沒顧及手機使用者。我參與過局部調整，發現修補無法根治，與主管討論後決定從架構重新規劃，改成電腦與手機都能用的 RWD 版本。')}
       ${text('新版把搜尋列緊接在主視覺下方，團體旅遊、國際機票、機＋酒、航空自由行四個入口一次到位，一進首頁就能開始找行程。')}
       ${text('往下的主要區塊都用同一套「標題＋分類標籤＋卡片」，學會一區就看得懂下一區；到了手機上，區塊改為上下堆疊、卡片橫向滑動。「主題企劃」再以品牌紅色帶襯底，讓長頁面有了節奏。')}
