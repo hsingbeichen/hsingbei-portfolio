@@ -71,6 +71,11 @@ const sections = [
         ${art('social-fb-03.png', '奧地利行程臉書廣告', '1 / 1', '奧地利')}
         ${art('social-fb-04.png', '俄羅斯新玩法臉書廣告', '1 / 1', '俄羅斯新玩法')}
       </div>
+      ${caseLabel('輪播廣告 CAROUSEL')}
+      <div class="ow-carousel" tabindex="0" aria-label="奇幻北境 臉書輪播廣告（可左右滑動）">
+        <img src="${img}/social-fb-carousel.png" alt="奇幻北境 臉書輪播廣告：五張連續畫面" loading="lazy" />
+      </div>
+      ${text('臉書輪播廣告：五張畫面依序介紹行程亮點，可左右滑動。')}
     `,
   },
 ]
