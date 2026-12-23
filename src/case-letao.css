@@ -1,0 +1,30 @@
+/* 樂淘 case: page-specific layout; boxes, tabs and captions come from case.css (gt-*) */
+.lt-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: var(--space-5) 0 0; padding: 0; list-style: none; border-block: 1px solid var(--color-border-default); }
+.lt-stats li { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3) 0 var(--space-3) var(--space-3); border-left: 1px solid var(--color-border-default); }
+.lt-stats li:first-child { border-left: 0; padding-left: 0; }
+.lt-stats b { color: var(--color-accent-dark); font: var(--weight-black) var(--text-h3) / 1.2 var(--font-body); }
+.lt-stats span { color: var(--color-text-secondary); font-size: var(--text-caption); }
+.lt-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.lt-phases li { padding: var(--space-3); background: var(--color-bg-surface); }
+.lt-phases b { display: block; color: var(--color-accent-dark); font: var(--weight-bold) var(--text-body-m) / 1.4 var(--font-body); }
+.lt-phases span { color: var(--color-text-muted); font-size: var(--text-caption); }
+.lt-phases p { margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-body-s); line-height: 1.6; }
+.lt-todo { border-left-color: #e8933c; background: #fff6ec; color: #a24c00; }
+
+.lt-kv { grid-template-columns: minmax(0, 913fr) minmax(0, 600fr); align-items: end; }
+.lt-page { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.lt-page .case-scroll { aspect-ratio: 4 / 5; }
+.lt-ads { display: grid; grid-template-columns: minmax(0, 1200fr) minmax(0, 628fr) minmax(0, 353fr); gap: var(--space-3); align-items: end; }
+.lt-ads--4 { grid-template-columns: minmax(0, 1200fr) minmax(0, 628fr) minmax(0, 353fr) minmax(0, 1365fr); margin-top: var(--space-4); }
+.lt-system-pages { margin-top: var(--space-5); align-items: start; }
+.lt-collab { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.lt-phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.lt-list { align-items: start; }
+.lt-diff { margin: var(--space-3) 0 0; padding-left: 1.2em; color: var(--color-text-secondary); font-size: var(--text-body-s); line-height: 1.8; }
+
+@media (max-width: 800px) {
+  .lt-stats { grid-template-columns: 1fr 1fr; }
+  .lt-stats li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .lt-phases, .lt-kv, .lt-page, .lt-collab { grid-template-columns: 1fr; }
+  .lt-ads, .lt-ads--4, .lt-phones { grid-template-columns: 1fr 1fr; }
+}
