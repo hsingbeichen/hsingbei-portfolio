@@ -5,6 +5,8 @@
 .ow-print-3 .case-scroll { aspect-ratio: 1400 / 1980; }
 .ow-gdn { margin-top: var(--space-5); }
 .ow-gdn-row { display: grid; grid-template-columns: minmax(0, 300fr) minmax(0, 300fr) minmax(0, 370fr); gap: var(--space-3); align-items: start; margin-top: var(--space-3); }
+.ow-carousel { margin-top: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--color-border-default); background: var(--color-bg-surface); }
+.ow-carousel img { display: block; width: 100%; min-width: 900px; height: auto; }
 @media (max-width: 800px) {
   .ow-print-2 { grid-template-columns: 1fr; }
   .ow-gdn-row { grid-template-columns: 1fr 1fr; }
