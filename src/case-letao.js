@@ -126,7 +126,27 @@ const sections = [
     `,
   },
   {
-    id: 'gdn', num: '06', zh: '商品 GDN 模板', toc: '商品 GDN', en: 'PRODUCT GDN',
+    id: 'app-page', num: '06', zh: 'APP 下載頁', en: 'APP LANDING PAGE', long: true,
+    content: `
+      ${lead('2024 年樂淘 APP 的下載活動頁，用在台灣、香港、馬來西亞三個市場。我負責整頁的版面與 RWD：從主視覺、服務特色、「日本拍賣／日本購物」兩大功能，到熱門網站與人氣商品，最後帶到下載按鈕。')}
+      ${tabBox('', `
+        <div class="case-grid lt-app">
+          ${caseScroll({ src: `${img}/app-download-desktop.jpg`, alt: '樂淘 APP 下載頁（網頁版）', caption: '網頁版（可在框內捲動）' })}
+          ${caseScroll({ src: `${img}/app-download-mobile.jpg`, alt: '樂淘 APP 下載頁（手機版）', caption: '手機版', phone: true })}
+        </div>
+      `)}
+      ${caseLabel('手機版怎麼調整 RWD')}
+      <ul class="lt-diff">
+        <li>主視覺：網頁版文字在左、手機畫面在右；手機版改成上下排，下載按鈕緊接在標題下方</li>
+        <li>服務特色：3 欄 × 2 排，手機版改成 2 欄 × 3 排</li>
+        <li>日本拍賣／日本購物：網頁版左右並排，手機版上下堆疊</li>
+        <li>熱門網站與人氣商品：一排 4 個，手機版改成一排 2 個</li>
+      </ul>
+      ${todo('這頁的成效或上線時間（例如 APP 下載數變化），沒有就不寫；三個市場的版本差在哪裡（文案、幣值、按鈕）。')}
+    `,
+  },
+  {
+    id: 'gdn', num: '07', zh: '商品 GDN 模板', toc: '商品 GDN', en: 'PRODUCT GDN',
     content: `
       ${lead('與主管討論後，把商品型 GDN 統整為台灣、香港、新馬 3 站的模板系統：以 Figma 元件把「活動背景 × 按鈕色 × 商品價目」模組化組合，依市場統整交付。')}
       <div class="case-grid case-grid--3">
@@ -137,7 +157,7 @@ const sections = [
     `,
   },
   {
-    id: 'qa', num: '07', zh: '設計還原', en: 'DESIGN QA', long: true,
+    id: 'qa', num: '08', zh: '設計還原', en: 'DESIGN QA', long: true,
     content: `
       ${lead('2026 年起，我直接修改 Vue 模板與 CSS，讓線上頁面對齊團隊的設計稿：逐項比對間距、圓角、遮罩、陰影與字級，用實測數值記錄落差，再改到一致。')}
       ${tabBox('手機側邊欄 SIDE MENU', `
@@ -166,7 +186,7 @@ const sections = [
     `,
   },
   {
-    id: 'summary', num: '08', zh: '小結', en: 'SUMMARY',
+    id: 'summary', num: '09', zh: '小結', en: 'SUMMARY',
     content: `
       ${text('從一張主視覺延伸到 30+ 尺寸，靠的是一組可以重複使用的 Figma 元件；到了設計還原，同樣的「看得到數值、改得到一致」也用在程式上。這個作品集網站，也是用同一套 Design-to-Code 流程做出來的。')}
       ${text('完整的設計還原紀錄，可於面試時說明。')}
@@ -197,4 +217,4 @@ document.querySelector('#app').innerHTML = `
 initLayout()
 initCaseToc()
 // Artwork opens large; each section pages on its own
-initLightbox(['campaign', 'system', 'collab', 'revise', 'qa'].map((id) => `#${id} .gt-fig img, #${id} .case-media-frame:not(.case-scroll) > img`))
+initLightbox(['campaign', 'system', 'collab', 'revise', 'app-page', 'qa'].map((id) => `#${id} .gt-fig img, #${id} .case-media-frame:not(.case-scroll) > img`))

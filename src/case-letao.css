@@ -20,6 +20,7 @@
 .lt-collab { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 .lt-phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
 .lt-list { align-items: start; }
+.lt-app { grid-template-columns: minmax(0, 1fr) 150px; align-items: start; }
 .lt-diff { margin: var(--space-3) 0 0; padding-left: 1.2em; color: var(--color-text-secondary); font-size: var(--text-body-s); line-height: 1.8; }
 
 @media (max-width: 800px) {
