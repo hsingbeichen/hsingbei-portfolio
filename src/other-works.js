@@ -50,9 +50,13 @@ const sections = [
         ${art('print-dm-germany-10d.jpg', '心有所鼠 夢幻德國 10 天 DM', '1400 / 1980', '德國 10 天 DM')}
         ${art('print-magazine-military-tattoo.jpg', '2019 英俄軍樂節盛典雜誌廣告', '1400 / 1812', '英俄軍樂節 雜誌廣告')}
       </div>
+      ${caseLabel('更多行程 DM MORE DM')}
+      <div class="ow-dm-row" tabindex="0" aria-label="更多行程 DM（可左右滑動，點圖放大）">
+        ${[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13].map((n) => `<figure class="case-media-frame"><img src="${img}/print-dm-${String(n).padStart(2, '0')}.jpg" alt="巨匠旅遊行程 DM" loading="lazy" /></figure>`).join('')}
+      </div>
+      ${text('同一套 DM 公版延伸出的各線行程 DM，可左右滑動，點圖放大。')}
       <div class="case-grid ow-print-2">
         ${art('print-magazine-02.png', '世界花季之旅雜誌跨頁廣告', '1034 / 634', '世界花季 雜誌跨頁')}
-        ${art('print-dm-wall.jpg', '巨匠旅遊行程 DM 集錦', '1012 / 1454', '行程 DM 集錦')}
       </div>
       <div class="case-grid case-grid--2 ow-print-3">
         ${caseScroll({ src: `${img}/print-edm-taiwan.jpg`, alt: '國內旅遊 EDM', caption: 'EDM（可在框內捲動）' })}
