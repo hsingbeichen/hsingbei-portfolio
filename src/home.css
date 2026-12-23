@@ -162,10 +162,20 @@ a.featured-row:hover .pill-arrow { transform: translateX(3px); }
 .other-works .section-title { margin-bottom: var(--space-5); }
 .other-works-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--other-works-gap); }
 .other-work-card {
+  position: relative; display: block; overflow: hidden;
   aspect-ratio: var(--other-work-ratio);
   border-radius: var(--radius-image);
   background: var(--color-bg-default);
 }
+.other-work-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--motion-transition); }
+.other-work-label {
+  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  background: rgb(2 41 54 / 0.82); backdrop-filter: blur(4px);
+  color: #fff; font: var(--weight-bold) var(--text-body-l) / 1.3 var(--font-body);
+}
+.other-work-label small { font: var(--weight-medium) var(--text-caption) / 1.3 var(--font-display); letter-spacing: var(--tracking-label); opacity: 0.85; }
+a.other-work-card:hover img, a.other-work-card:focus-visible img { transform: scale(1.04); }
 
 @media (max-width: 1024px) {
   .featured-row .pill-btn { margin-left: var(--space-4); }

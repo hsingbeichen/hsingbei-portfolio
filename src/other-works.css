@@ -1,0 +1,11 @@
+/* 其他作品: artwork shown whole at its own proportions on the page background */
+.ow-hero .case-lead { margin-top: var(--space-3); }
+.ow-pages, .ow-print, .ow-social, .ow-print-2, .ow-print-3 { align-items: start; margin-top: var(--space-4); }
+.ow-print-2 { grid-template-columns: minmax(0, 1034fr) minmax(0, 440fr); }
+.ow-print-3 .case-scroll { aspect-ratio: 1400 / 1980; }
+.ow-gdn { margin-top: var(--space-5); }
+.ow-gdn-row { display: grid; grid-template-columns: minmax(0, 300fr) minmax(0, 300fr) minmax(0, 370fr); gap: var(--space-3); align-items: start; margin-top: var(--space-3); }
+@media (max-width: 800px) {
+  .ow-print-2 { grid-template-columns: 1fr; }
+  .ow-gdn-row { grid-template-columns: 1fr 1fr; }
+}

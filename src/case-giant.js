@@ -41,7 +41,7 @@ const sections = [
   {
     id: 'overview', num: '01', zh: '專案背景', en: 'BACKGROUND',
     content: `
-      ${lead('2019–2021 年，我與行銷設計主管一起改版巨匠旅遊官網。主管整理各頁的需求與內容，我負責把需求變成介面：版面架構、視覺規範與 RWD 設計。改版上線至今，現行官網仍保留約 80–85% 的架構與規範。')}
+      ${lead('2019 年底，我與行銷設計主管開始規劃巨匠旅遊官網改版，2020 年起各頁逐一上線。主管整理各頁的需求與內容，我負責把需求變成介面：版面架構、視覺規範與 RWD 設計。改版上線至今，現行官網仍保留約 80–85% 的架構與規範。')}
       ${text('改版的起點，是手機用戶越來越多。舊官網只有電腦版，首頁塞滿資訊、每個區塊都在搶注意力，用手機很難找到想要的行程；這次改版的目標，就是讓客人用手機也能順利找到適合自己的行程。')}
       ${text('我的設計範圍從首頁、大館、小館一路到行程頁，也包含會員、產品專頁與子品牌網站，並重新整理三個品牌的 CIS 規範。2021 年離職前，整站設計稿已全數完成。')}
       ${text('之後公司因品牌調整陸續加入新區塊，例如「日本搶先報」與關係企業專區，都是沿用原本的區塊模式擴充，不必推翻重做，這也是當初區塊化設計想做到的彈性。')}
@@ -194,11 +194,14 @@ const sections = [
           ['air-ticket.png', '國際機票（設計稿示意）'],
           ['corporate-desktop.jpg', '企業專區'],
           ['order-desktop.jpg', '我的訂單'],
+          ['member-bonus.jpg', '會員登入・紅利'],
+          ['dm-download.jpg', 'B2B DM 下載頁（版位規劃）'],
+          ['member-join-mobile.jpg', '加入會員（手機版）'],
         ].map(([f, t]) => caseMedia({ src: `${img}/more-${f}`, alt: t, ratio: '4 / 3', caption: t })).join('')}
       </div>
       <div class="case-more-link">
-        ${text('同時期的 DM、雜誌與社群廣告等平面作品，收錄在首頁的「其他作品」。')}
-        <a class="pill-btn pill-btn--wide" href="${BASE}#other-works">${pillInner('看其他作品')}</a>
+        ${text('同時期的主題活動頁、DM、GDN、EDM 與社群廣告，收錄在「其他作品」。')}
+        <a class="pill-btn pill-btn--wide" href="${BASE}other-works.html">${pillInner('看其他作品')}</a>
       </div>
     `,
   },
@@ -225,5 +228,5 @@ document.querySelector('#app').innerHTML = `
 
 initLayout()
 initCaseToc()
-// 更多頁面: click a thumbnail to see the whole page large; ←/→ steps through the six
+// 更多頁面: click a thumbnail to see the whole page large; ←/→ steps through the nine
 initLightbox(['#more .case-thumbs .case-media-frame > img'])
