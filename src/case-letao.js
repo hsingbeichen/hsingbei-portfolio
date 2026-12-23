@@ -128,7 +128,7 @@ const sections = [
   {
     id: 'app-page', num: '06', zh: 'APP 下載頁', en: 'APP LANDING PAGE', long: true,
     content: `
-      ${lead('2024 年樂淘 APP 的下載活動頁，用在台灣、香港、馬來西亞三個市場。我負責整頁的版面與 RWD：從主視覺、服務特色、「日本拍賣／日本購物」兩大功能，到熱門網站與人氣商品，最後帶到下載按鈕。')}
+      ${lead('2024 年樂淘 APP 的下載活動頁，同一套版面延伸到台灣樂淘、香港樂淘與馬來西亞 Letao 三個站，再依各站微調畫面與物流說明。我負責整頁的版面與 RWD：從主視覺、服務特色、「日本拍賣／日本購物」兩大功能，到熱門網站與人氣商品，最後帶到下載按鈕。')}
       ${tabBox('', `
         <div class="case-grid lt-app">
           ${caseScroll({ src: `${img}/app-download-desktop.jpg`, alt: '樂淘 APP 下載頁（網頁版）', caption: '網頁版（可在框內捲動）' })}
@@ -142,7 +142,11 @@ const sections = [
         <li>日本拍賣／日本購物：網頁版左右並排，手機版上下堆疊</li>
         <li>熱門網站與人氣商品：一排 4 個，手機版改成一排 2 個</li>
       </ul>
-      ${todo('這頁的成效或上線時間（例如 APP 下載數變化），沒有就不寫；三個市場的版本差在哪裡（文案、幣值、按鈕）。')}
+      ${caseLabel('三站版本 THREE SITES')}
+      <div class="case-grid case-grid--3">
+        ${['台灣樂淘', '香港樂淘', '馬來西亞 Letao'].map((s) => caseMedia({ alt: `${s} APP 下載頁`, ratio: '390 / 844', caption: s })).join('')}
+      </div>
+      ${todo('三站的手機版各一張（或差異處的截圖），以及物流說明哪裡不同；這頁的成效（例如 APP 下載數），沒有就不寫。')}
     `,
   },
   {
