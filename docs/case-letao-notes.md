@@ -48,5 +48,5 @@
 - 品牌：樂天（不止一個平台，Rakuma 是其中之一，其他平台待使用者補）・中租銀角零卡（正式名稱）・minne
 - 寫法：清單用「樂天（Rakuma 等）・中租銀角零卡・minne」；單一活動寫平台全名，如「樂天 Rakuma｜2024 年 9 月現折活動」
 - 用文字列名稱，不放對方 LOGO（商標、易被誤認為官方合作）；寫清楚負責範圍
-- 代表作：樂天 Rakuma 2024/9（Figma 檔 Np7FLRDS5OhwNyG7G7uAub，Page 1）：KV → 網頁版／手機版活動頁 → 主 Banner、My Offer、IG 限時動態、Google、FB、Rakuma GDN 等；可當「一檔活動完整產出」主例
+- 代表作：樂天 Rakuma 2024/9（Figma 檔，代碼記在本機 design-assets）：KV → 網頁版／手機版活動頁 → 主 Banner、My Offer、IG 限時動態、Google、FB、Rakuma GDN 等；可當「一檔活動完整產出」主例
 - 待使用者：整理怎麼陳述；從 Figma 匯出 KV、web/m 整頁、6–8 張不同尺寸素材、整個畫面截圖（Figma MCP 本月額度用完，請使用者自行匯出）；這檔總共幾個尺寸
