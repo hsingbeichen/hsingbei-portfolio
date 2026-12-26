@@ -38,10 +38,28 @@
 }
 .case-meta dd { font: var(--weight-regular) var(--text-body-m) / var(--leading-lead) var(--font-body); }
 
+/* Cover hero (巨匠, from its Figma frame): big Chinese title, English + facts on one line,
+   then a grey panel (x150–1290) with the visual inset 6px and the meta in two columns */
+.case-title--zh-first .case-title-zh { font: var(--weight-black) var(--text-case-title) / 1.1 var(--font-body); }
+.case-title-sub { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-5); row-gap: 4px; }
+.case-title--zh-first .case-title-en { font: var(--weight-bold) var(--text-h3) / 1.4 var(--font-display); }
+.case-fact { display: inline-flex; gap: 8px; color: var(--color-text-muted); font: var(--weight-regular) var(--text-h3) / 1.4 var(--font-display); }
+.case-hero-body--cover { display: block; padding: 6px 6px var(--space-4); background: var(--color-bg-surface); }
+.case-cover { margin: 0; overflow: hidden; background: var(--color-bg-default); }
+.case-cover img { display: block; width: 100%; aspect-ratio: 1129 / 376; object-fit: cover; }
+.case-meta-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-5); margin-top: var(--space-4); padding-inline: 47px var(--space-4); }
+/* Figma: label and value on the same line, one size, one grey; extra value lines align under the value */
+.case-meta-cols .case-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 0; align-content: start; }
+.case-meta-cols .case-meta > div { display: contents; }
+.case-meta-cols dt, .case-meta-cols dd { margin: 0; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-l) / 1.55 var(--font-body); }
+.case-meta-cols dt { font-weight: var(--weight-medium); }
+
 @media (max-width: 1024px) {
   .case-shell { padding-left: 0; }
   .case-hero-body { grid-template-columns: 1fr; row-gap: var(--space-6); margin-inline: 0; padding-inline: var(--space-4); border-radius: var(--radius-card); }
   .case-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); padding-right: 0; }
+  .case-hero-body--cover { padding: 6px 6px var(--space-4); }
+  .case-meta-cols { padding-inline: var(--space-3); }
 }
 
 @media (max-width: 800px) {
@@ -51,6 +69,10 @@
   .case-gallery { grid-template-columns: 1fr 1fr; }
   .case-shot--square { grid-column: 1 / -1; aspect-ratio: auto; height: var(--case-shot-height); }
   .case-meta { grid-template-columns: 1fr; }
+  .case-meta-cols { grid-template-columns: 1fr; gap: 6px; }
+  .case-meta-cols dt, .case-meta-cols dd { font-size: var(--text-body-m); }
+  .case-title--zh-first .case-title-en, .case-fact { font-size: var(--text-body-l); }
+  .case-cover img { aspect-ratio: 1129 / 376; object-position: center; } /* phones: show the whole key visual, laptop and both phones */
 }
 
 /* ----- Body: sticky TOC + sections (content column x 510, 603 wide) ----- */
@@ -152,7 +174,29 @@
 .case-scroll { display: block; max-height: var(--case-scroll-height, 480px); overflow-y: auto; overscroll-behavior: contain; background: #ffffff; }
 .case-scroll img { display: block; height: auto; }
 .case-scroll.is-placeholder { display: grid; place-items: center; min-height: 240px; }
+.case-grid--even .case-scroll { height: auto; max-height: none; aspect-ratio: var(--even-ratio); border-radius: 0; } /* paired frames take the first image's full height; the longer one scrolls inside */
 .case-scroll--phone { width: min(100%, 240px); margin-inline: auto; }
+.case-compare-wrap { position: relative; } /* the labels stay put while the frame scrolls */
+/* Before/after slider: both pages in full, the longer one sets the height, scroll inside the frame */
+.case-compare-frame { position: relative; max-height: var(--case-compare-height, 700px); overflow: hidden auto; overscroll-behavior: contain; border-radius: var(--radius-photo); background: #FFFFFF; }
+.case-compare-stage { position: relative; display: grid; align-items: start; }
+.case-compare-stage > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.case-compare-after { clip-path: inset(0 0 0 var(--pos)); }
+.case-compare-line { grid-area: 1 / 1; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #FFFFFF; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); pointer-events: none; }
+.case-compare-knob { /* outside the scroller: always centred in the visible frame */
+  position: absolute; top: 50%; left: var(--pos); translate: -50% -50%; z-index: 1;
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: #FFFFFF; color: var(--color-accent-dark); box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); pointer-events: none;
+}
+.case-compare-knob::after { content: '‹ ›'; font: 700 15px / 1 var(--font-display); }
+.case-compare-stage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.case-compare-wrap:has(input:focus-visible) .case-compare-knob { outline: 2px solid var(--color-accent-default); outline-offset: 2px; }
+.case-compare-tag {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 1;
+  padding: 3px 10px; border-radius: var(--radius-pill); background: rgb(0 0 0 / 0.6); color: #FFFFFF;
+  font: var(--weight-medium) var(--text-caption) / 1.4 var(--font-body); pointer-events: none;
+}
+.case-compare-tag--after { left: auto; right: var(--space-2); background: var(--color-accent-dark); }
 .case-media-frame.is-placeholder { background: var(--color-bg-surface); color: var(--color-text-muted); font-size: var(--text-caption); }
 .case-media figcaption {
   margin-top: var(--space-2);
@@ -183,6 +227,7 @@
   .case-heading .num { width: auto; margin-left: 0; }
 }
 @media (max-width: 800px) {
+  .case-compare-frame { --case-compare-height: 480px; }
   /* Mobile: Chinese and English stay on one line (sizes trimmed so it fits down to 320px) */
   .case-heading {
     gap: var(--space-2); white-space: nowrap; font-size: 1.25rem; line-height: 1.75rem;
@@ -264,7 +309,13 @@
   .case-pager-label { font-size: var(--text-caption); line-height: 1rem; letter-spacing: 0.02em; } /* ~10.5px at the mobile root size */
 }
 
-/* Below 320px: English drops under the Chinese, both left-aligned */
+/* Below 320px, and long titles on any phone: English drops under the Chinese, both left-aligned */
+@media (max-width: 800px) {
+  .case-heading--long { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); row-gap: 0; align-items: baseline; white-space: normal; }
+  .case-heading--long .num { grid-row: 1; }
+  .case-heading--long .zh { grid-column: 2; }
+  .case-heading--long .en { grid-column: 2; transform: none; line-height: 1.25rem; }
+}
 @media (max-width: 319px) {
   .case-heading { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); row-gap: 0; align-items: baseline; }
   .case-heading .num { grid-row: 1; }
@@ -326,6 +377,7 @@
 .case-next-cover { align-self: stretch; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-border-default); }
 .case-next-cover { position: relative; }
 .case-next-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-transition); }
+.case-next-cover .case-next-logo { position: absolute; inset: 0; width: 62%; height: auto; margin: auto; object-fit: contain; } /* brand-colour tile: white logo centred */
 /* Mouse only: a 40% black veil dims the cover until hover (touch screens show it unveiled) */
 @media (hover: hover) {
   .case-next-cover::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.4); transition: opacity var(--motion-transition); pointer-events: none; }
@@ -385,6 +437,119 @@ a.case-next-prev:hover svg { transform: translateX(-3px); }
 }
 
 /* Artisan Tour: rule overlay on a hero banner (safe text zone + mobile crop) */
+/* 巨匠 boxes (Figma): a dark tab label on top of an outlined box; captions get a short bar */
+.gt-tabbox { margin-top: var(--space-5); }
+.gt-tab { display: inline-block; padding: 4px 11px; border-radius: 4px 4px 0 0; background: var(--color-accent-dark); color: #FFFFFF; font: var(--weight-regular) var(--text-caption) / 16px var(--font-body); }
+.gt-box { display: grid; gap: var(--space-3); padding: 12px; border: 1px solid var(--color-text-muted); border-radius: 3px; }
+.gt-tab + .gt-box { border-top-left-radius: 0; }
+.gt-box--fill { border-color: transparent; background: var(--color-bg-surface); }
+.gt-box .case-grid, .gt-box .case-media { margin-top: 0; }
+.gt-fig { margin: 0; }
+.gt-fig img { display: block; width: 100%; height: auto; }
+.gt-box figcaption, .gt-sub figcaption { display: flex; align-items: center; gap: 6px; margin-top: calc(var(--space-1) + 5px); /* 9px: a little air under the picture */ color: var(--color-text-muted); font: var(--weight-regular) var(--text-caption) / 1.4 var(--font-body); }
+.gt-box figcaption::before, .gt-sub figcaption::before { content: ''; flex: none; width: 2px; height: 12px; border-radius: 2px; background: var(--color-text-muted); }
+.gt-box-title { color: var(--color-accent-dark); font: var(--weight-medium) var(--text-body-m) / 1.4 var(--font-body); }
+/* Figma: lockups in their own thin frame, DM footers floating on the grey, captions on one row */
+.gt-lockups { display: grid; grid-template-columns: minmax(0, 370fr) minmax(0, 540fr); grid-template-rows: auto auto; column-gap: 40px; }
+.gt-lockups > .gt-fig { display: contents; }
+.gt-lockups img { grid-row: 1; align-self: center; mix-blend-mode: multiply; } /* white backgrounds drop onto the grey */
+.gt-lockups > .gt-fig:first-child img { padding: 12% 10%; border: 1px solid var(--color-border-default); box-sizing: border-box; }
+.gt-lockups figcaption { grid-row: 2; }
+.gt-box-text { padding-inline: 8px; color: var(--color-text-secondary); font: var(--weight-regular) var(--text-body-s) / 1.7 var(--font-body); }
+.gt-box .gt-rwd-pair { margin-top: 0; }
+/* Figma: pictures centred on one row, both captions together on the bottom row, a dark chevron between */
+.gt-rwd-pair > .gt-rwd-arrow--chevron { display: grid; place-items: center; color: var(--color-accent-dark); } /* rounded stroke chevron, as in Figma */
+.gt-rwd-arrow--chevron svg { display: block; }
+@media (min-width: 801px) {
+  .gt-box .gt-rwd-pair { grid-template-rows: auto auto; row-gap: 0; padding-top: var(--space-2); }
+  .gt-box .gt-rwd-pair > figure { display: contents; }
+  .gt-box .gt-rwd-pair img { grid-row: 1; align-self: center; }
+  .gt-box .gt-rwd-pair figcaption { grid-row: 2; margin-top: var(--space-4); }
+  .gt-box .gt-rwd-pair > figure:first-of-type > * { grid-column: 1; }
+  .gt-box .gt-rwd-pair > .gt-rwd-arrow { grid-column: 2; grid-row: 1; }
+  .gt-box .gt-rwd-pair > figure:last-of-type > * { grid-column: 3; }
+}
+/* 工作流程: phase name, then that phase's numbered steps */
+.gt-flow { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.gt-flow-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; }
+.gt-flow-phase { padding-top: 5px; color: var(--color-text-muted); font: var(--weight-light) var(--text-body-l) / 1.4 var(--font-body); }
+.gt-flow .skill-tags { margin: 0; }
+
+/* 巨匠 sub-brand: the point first (same system, second brand), then the details */
+.gt-sub-lead { margin-top: var(--space-3); color: var(--color-text-primary); font: var(--weight-bold) var(--text-body-l) / 1.6 var(--font-body); }
+.gt-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.gt-compare figure { margin: 0; }
+.gt-compare img { display: block; width: 100%; aspect-ratio: 248 / 300; object-fit: cover; object-position: top; border: 1px solid var(--color-border-default); }
+.gt-compare figcaption { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption) / 1.25 var(--font-body); }
+.gt-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+/* 巨匠 sub-brand detail, built from the Figma section (998:811): a 603×482 panel,
+   every piece placed by its Figma position as a % of the panel so it scales with the column */
+.gt-sec { position: relative; margin-top: 72px; aspect-ratio: 603 / 482; background: var(--color-bg-surface); }
+.gt-sec > * { position: absolute; margin: 0; }
+.gt-sec img { display: block; object-fit: cover; object-position: top; }
+.gt-sec-shots img { width: 100%; }
+.gt-sec-page { left: 1.990%; top: 5.602%; width: 30.680%; height: 87.137%; }
+.gt-sec-phone { left: 84.080%; top: 5.602%; width: 11.940%; height: 87.137%; }
+.gt-sec-note--tab { left: 36.153%; top: 4.357%; width: 45.108%; }
+.gt-sec-note--color { left: 36.153%; top: 55.602%; width: 45.108%; }
+.gt-sec-title { color: var(--color-accent-dark); font: var(--weight-medium) 15px / 22px var(--font-body); }
+.gt-sec-text { color: var(--color-text-secondary); font: var(--weight-medium) 10.5px / 14px var(--font-body); }
+.gt-sec-shots { left: 36.153%; top: 15.560%; width: 45.108%; height: 39.627%; display: grid; align-content: start; gap: 1.660%; padding: 3.112% 2.819% 0; border: 1px solid var(--color-text-muted); background: var(--color-bg-surface); box-sizing: border-box; }
+.gt-sec-shots img { height: auto; aspect-ratio: 236 / 82; }
+.gt-sec-card { background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-border-default); } /* thin edge only, no drop shadow */
+.gt-sec-card--a { left: 36.153%; top: 70.332%; width: 16.750%; height: 22.407%; }
+.gt-sec-card--a img { position: absolute; left: 9.901%; top: 4.630%; width: 80.198%; height: 89.815%; object-position: left bottom; }
+.gt-sec-card--b { left: 56.385%; top: 73.237%; width: 20.730%; height: 19.502%; }
+.gt-sec-card--b img { position: absolute; left: 8.000%; top: 6.383%; width: 85.600%; height: 87.234%; }
+.gt-sec-line { background: var(--color-text-muted); }
+.gt-sec-line--1 { left: 32.670%; top: 23.859%; width: 3.483%; height: 1px; }
+.gt-sec-line--2 { left: 28.524%; top: 75.726%; width: 7.629%; height: 1px; }
+.gt-sec-line--3 { left: 77.032%; top: 31.639%; width: 7.048%; height: 46.473%; background: none; }
+/* Step line as in Figma: out of the card, up, then into the phone's matching 西歐 bar */
+.gt-sec-line--3::before, .gt-sec-line--3::after { content: ''; position: absolute; border: 0 solid var(--color-text-muted); }
+.gt-sec-line--3::before { left: 0; bottom: 0; width: 79%; height: 100%; border-width: 0 1px 1px 0; box-sizing: border-box; }
+.gt-sec-line--3::after { left: 79%; right: 0; top: 0; border-top-width: 1px; }
+.gt-sec-cap { display: flex; align-items: center; gap: 6px; top: 94.606%; color: var(--color-text-secondary); font: var(--weight-medium) 12px / 17px var(--font-body); }
+.gt-sec-cap::before { content: ''; width: 1.5px; height: 12px; border-radius: 2px; background: var(--color-text-muted); }
+.gt-sec-cap--web { left: 2.322%; }
+.gt-sec-cap--m { left: 84.080%; }
+@media (max-width: 1024px) {
+  /* narrower columns: stack instead of the fixed Figma panel */
+  .gt-sec { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 185fr) minmax(0, 72fr); gap: var(--space-3); padding: var(--space-3); }
+  .gt-sec > * { position: static; width: auto; height: auto; }
+  .gt-sec img { width: 100%; height: auto; }
+  .gt-sec-card img { position: static; width: 100%; height: auto; padding: 6px; box-sizing: border-box; }
+  .gt-sec-card { aspect-ratio: auto !important; align-self: start; }
+  .gt-sec-page { grid-column: 1; grid-row: 1; } .gt-sec-phone { grid-column: 2; grid-row: 1; }
+  .gt-sec-cap--web { grid-column: 1; grid-row: 2; } .gt-sec-cap--m { grid-column: 2; grid-row: 2; }
+  .gt-sec-note, .gt-sec-shots { grid-column: 1 / -1; }
+  .gt-sec-note--tab { grid-row: 3; } .gt-sec-shots { grid-row: 4; padding: var(--space-2); gap: var(--space-2); }
+  .gt-sec-note--color { grid-row: 5; margin-top: var(--space-3); }
+  .gt-sec-card { position: static; inset: auto; height: auto; grid-row: 6; grid-column: 1 / -1; width: 48%; align-self: start; }
+  .gt-sec-card--a { justify-self: start; } .gt-sec-card--b { justify-self: end; }
+  .gt-sec-line { display: none; }
+  .gt-sec-text { font-size: var(--text-caption); line-height: 1.6; }
+}
+@media (max-width: 800px) {
+  .gt-flow-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* 巨匠 RWD: the same block on desktop → phone, cropped close */
+.gt-rwd-pair { display: grid; grid-template-columns: minmax(0, 1.7fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
+.gt-rwd-pair figure { margin: 0; }
+.gt-rwd-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border-default); background: #FFFFFF; }
+.gt-rwd-pair figcaption { margin-top: var(--space-1); color: var(--color-text-secondary); font: var(--weight-medium) var(--text-caption) / 1.25 var(--font-body); }
+.gt-rwd-arrow { color: var(--color-text-muted); font: var(--weight-medium) var(--text-body-l) / 1 var(--font-display); }
+.gt-rwd-pair + .gt-rwd-pair { margin-top: var(--space-6); }
+.gt-rwd-note { grid-column: 1 / -1; order: -1; color: var(--color-accent-dark); font: var(--weight-medium) var(--text-caption) / 1.4 var(--font-body); }
+.gt-rwd-menu { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: var(--space-5); margin-top: var(--space-3); }
+.gt-rwd-menu .case-media { margin-top: 0; }
+@media (max-width: 800px) {
+  .gt-rwd-pair { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .gt-rwd-arrow { justify-self: center; transform: rotate(90deg); }
+  .gt-rwd-pair figure:last-child { width: 72%; justify-self: center; }
+  .gt-rwd-menu { grid-template-columns: 1fr; gap: var(--space-2); }
+}
 .gt-rules { position: relative; }
 .gt-rules > span { position: absolute; border: 1.5px dashed #fff; border-radius: 2px; pointer-events: none; }
 .gt-rules b {

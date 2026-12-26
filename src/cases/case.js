@@ -2,13 +2,36 @@
 import '../shared/layout.js'
 import './case.css'
 
-export const caseHero = ({ titleZh, titleEn, images, meta }) => `
+// cover: one full-width key visual instead of the three-shot gallery (巨匠, per its Figma frame):
+// Chinese title large, English + short facts on one line under it, then a grey panel holding the
+// visual and the meta in two columns.
+const metaItem = (m) => `<div><dt>${m.label}</dt><dd>${m.value.join('<br />')}</dd></div>`
+export const caseHero = ({ titleZh, titleEn, images = [], cover, meta, facts = [], metaCols }) => cover ? `
+  <section class="case-hero case-hero--cover" id="top">
+    <div class="shell case-shell">
+      <h1 class="case-title case-title--zh-first rise">
+        <span class="case-title-zh">${titleZh}</span>
+        <span class="case-title-sub">
+          <span class="case-title-en">${titleEn}</span>
+          ${facts.map((f) => `<span class="case-fact">${f.label}<span>${f.value}</span></span>`).join('')}
+        </span>
+      </h1>
+      <div class="case-hero-body case-hero-body--cover reveal">
+        <figure class="case-cover"><img src="${cover.src}" alt="${cover.alt}" /></figure>
+        <div class="case-meta-cols">
+          ${(metaCols || [meta]).map((col) => `<dl class="case-meta">${col.map(metaItem).join('')}</dl>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+` : `
   <section class="case-hero" id="top">
     <div class="shell case-shell">
       <h1 class="case-title rise">
         <span class="case-title-en">${titleEn}</span>
         <span class="case-title-zh">${titleZh}</span>
       </h1>
+      ${`
       <div class="case-hero-body reveal">
         <div class="case-gallery">
           ${images.map((img) => `
@@ -25,7 +48,7 @@ export const caseHero = ({ titleZh, titleEn, images, meta }) => `
             </div>
           `).join('')}
         </dl>
-      </div>
+      </div>`}
     </div>
   </section>
 `
@@ -43,7 +66,7 @@ export const caseBody = ({ name, sections }) => `
     <div class="case-sections">
       ${sections.map((s) => `
         <section class="case-section reveal" id="${s.id}">
-          <h2 class="case-heading">
+          <h2 class="case-heading${s.long ? ' case-heading--long' : ''}">
             <span class="num">${s.num}</span><span class="zh">${s.zh}</span><span class="en">${s.en}</span>${s.aside ? `<span class="aside">${s.aside}</span>` : ''}
           </h2>
           ${s.content}
@@ -91,6 +114,30 @@ export const caseScroll = ({ src, alt = '', caption = '', phone = false }) => `
     ${caption ? `<figcaption>${caption}</figcaption>` : ''}
   </figure>
 `
+
+// Before/after slider: drag (or use ←/→ on the focused slider) to reveal the "after" image over the "before" one.
+// Both images show in full at the frame width; the stage is as tall as the longer one and scrolls inside the frame.
+export const caseCompare = ({ before, after, caption = '' }) => `
+  <figure class="case-media case-compare">
+    <div class="case-compare-wrap" style="--pos: 50%">
+    <div class="case-compare-frame">
+      <div class="case-compare-stage">
+        <img src="${before.src}" alt="${before.alt}" loading="lazy" />
+        <img class="case-compare-after" src="${after.src}" alt="${after.alt}" loading="lazy" />
+        <span class="case-compare-line" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="左右拖動，比較${before.label}與${after.label}" />
+      </div>
+    </div>
+      <span class="case-compare-knob" aria-hidden="true"></span>
+      <span class="case-compare-tag">${before.label}</span><span class="case-compare-tag case-compare-tag--after">${after.label}</span>
+    </div>
+    ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+  </figure>
+`
+document.addEventListener('input', (event) => {
+  const wrap = event.target.closest('.case-compare-wrap')
+  if (wrap) wrap.style.setProperty('--pos', `${event.target.value}%`)
+})
 
 // Side-by-side proposals; the chosen one gets the accent frame.
 export const caseProposals = (items) => `
@@ -151,7 +198,7 @@ export const casePager = ({ prev, next }) => {
   <nav class="shell case-shell case-pager-wrap" aria-label="其他作品">
     <div class="case-next">
       ${link(next, 'case-next-card', `
-        <span class="case-next-cover">${next.cover ? `<img src="${next.cover}" alt="" loading="lazy" />` : ''}</span>
+        <span class="case-next-cover"${next.coverColor ? ` style="background:${next.coverColor}"` : ''}>${next.coverColor ? (next.coverLogo ? `<img class="case-next-logo" src="${next.coverLogo}" alt="" loading="lazy" />` : '') : next.cover ? `<img src="${next.cover}" alt="" loading="lazy" />` : ''}</span>
         <span class="case-next-text">
           <span class="case-pager-label">NEXT PROJECT — P.${next.num}</span>
           <span class="case-next-title">${next.title}${next.href ? '<svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h24M18 5l10 10-10 10" /></svg>' : soon}</span>

@@ -11,6 +11,14 @@ const values = [
   { label: 'Create', icon: 'icon-create.svg', w: 20.0015, h: 20.0015, scale: 0.78 },
 ]
 
+// 其他作品: four cards, each opening its section on other-works.html
+const otherWorks = [
+  { id: 'campaign', zh: '主題活動頁', en: 'CAMPAIGN PAGES', cover: 'campaign-taiwan-flowers.jpg' },
+  { id: 'banner', zh: '數位廣告', en: 'GDN BANNER', cover: 'banner-russia-300x600.jpg' },
+  { id: 'print', zh: 'DM・印刷', en: 'PRINT', cover: 'print-dm-germany-13d.jpg' },
+  { id: 'social', zh: '社群廣告', en: 'SOCIAL ADS', cover: 'social-croatia.jpg' },
+]
+
 document.querySelector('#app').innerHTML = `
   ${header()}
 
@@ -73,9 +81,13 @@ document.querySelector('#app').innerHTML = `
     <section class="section other-works" id="other-works">
       <div class="shell">
         <h2 class="section-title reveal"><span class="zh">其他作品</span><span class="en">OTHER WORKS</span></h2>
-        <!-- 卡片內容待補，先保留 Figma 尺寸 -->
         <ul class="other-works-grid reveal">
-          ${Array.from({ length: 4 }, () => '<li class="other-work-card"></li>').join('')}
+          ${otherWorks.map((w) => `
+            <li><a class="other-work-card" href="${BASE}other-works.html#${w.id}">
+              <img src="${BASE}images/giant/${w.cover}" alt="" loading="lazy" />
+              <span class="other-work-label">${w.zh}<small>${w.en}</small></span>
+            </a></li>
+          `).join('')}
         </ul>
       </div>
     </section>
