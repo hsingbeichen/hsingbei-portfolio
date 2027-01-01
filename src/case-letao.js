@@ -46,53 +46,58 @@ const sections = [
   {
     id: 'campaign', num: '02', zh: '一檔活動的完整產出', toc: '活動視覺', en: 'ONE CAMPAIGN', long: true,
     content: `
-      ${lead('以 2024 年 9 月的樂天 Rakuma 合作活動為例：從一張主視覺，延伸到活動頁與各平台的廣告尺寸。')}
+      ${lead('以 2024 年 9 月的樂天 Rakuma 合作活動為例：從一張主視覺，延伸到網頁版與手機版活動頁、站內版位，以及站外的各種廣告尺寸，樂淘這一套共 14 個尺寸。')}
       ${tabBox('主視覺 KEY VISUAL', `
         <div class="case-grid lt-kv">
-          ${fig(`${img}/campaign-rakuma09-web.jpg`, 'Rakuma 9 月活動主視覺（網頁版）', '網頁版主視覺 913×420')}
-          ${fig(`${img}/campaign-rakuma09-mobile.jpg`, 'Rakuma 9 月活動主視覺（手機版）', '手機版主視覺 600×276')}
+          ${fig(`${img}/campaign-rakuma2409-web.jpg`, 'Rakuma 2024 年 9 月活動主視覺（網頁版）', '網頁版主視覺 913×420')}
+          ${fig(`${img}/campaign-rakuma2409-mobile.jpg`, 'Rakuma 2024 年 9 月活動主視覺（手機版）', '手機版主視覺 600×276')}
         </div>
       `, { fill: true })}
       ${tabBox('活動頁 LANDING PAGE', `
-        <div class="case-grid lt-page">
-          ${caseScroll({ src: `${img}/campaign-rakuma09-page.jpg`, alt: 'Rakuma 9 月活動頁（網頁版）', caption: '活動頁（可在框內捲動）' })}
-          <div class="lt-page-note">
-            <p class="gt-box-text">活動頁沿用主視覺的配色與字體，往下依序是回饋級距、合作賣家與運費優惠，最後是注意事項。</p>
-            ${todo('活動頁的設計重點，例如：回饋級距怎麼排才一眼看懂、手機版怎麼調整。')}
-          </div>
+        <div class="case-grid lt-app">
+          ${caseScroll({ src: `${img}/campaign-rakuma2409-page.jpg`, alt: 'Rakuma 2024 年 9 月活動頁（網頁版）', caption: '網頁版（可在框內捲動）' })}
+          ${caseScroll({ src: `${img}/campaign-rakuma2409-page-mobile.jpg`, alt: 'Rakuma 2024 年 9 月活動頁（手機版）', caption: '手機版', phone: true })}
         </div>
+        <p class="gt-box-text">活動頁沿用主視覺的配色與角色，往下依序是每月優惠、合作賣家與注意事項；手機版把兩組優惠改成上下排。</p>
       `)}
-      ${tabBox('廣告延伸 AD SIZES', `
-        <div class="lt-ads">
-          ${fig(`${img}/campaign-rakuma09-gdn-1200x628.jpg`, 'Rakuma 9 月 GDN 1200×628', 'GDN 1200×628')}
-          ${fig(`${img}/campaign-rakuma09-gdn-900x900.jpg`, 'Rakuma 9 月 GDN 900×900', 'GDN 900×900')}
-          ${fig(`${img}/campaign-rakuma09-story.jpg`, 'Rakuma 9 月 IG 限時動態 1080×1920', '限時動態 1080×1920')}
+      ${tabBox('站內版位 ON-SITE', `
+        <div class="lt-ads lt-ads--onsite">
+          ${fig(`${img}/campaign-rakuma2409-myoffer.jpg`, 'My Offer 網頁版 880×550', 'My Offer 網頁版')}
+          ${fig(`${img}/campaign-rakuma2409-myoffer-mobile.jpg`, 'My Offer 手機版 1024×1615', 'My Offer 手機版')}
+          ${fig(`${img}/campaign-rakuma2409-side.jpg`, '側欄 Banner 網頁版 195×223', '側欄 網頁版')}
+          ${fig(`${img}/campaign-rakuma2409-side-mobile.jpg`, '側欄 Banner 手機版 354×276', '側欄 手機版')}
         </div>
       `, { fill: true })}
-      ${todo('這檔總共做了幾個尺寸、出現在哪些平台（樂淘站內、Rakuma、Google、FB、IG…）；還有其他尺寸的圖可以再補。')}
+      ${tabBox('站外廣告 ADS', `
+        <div class="lt-ads">
+          ${fig(`${img}/campaign-rakuma2409-gdn-1200x628.jpg`, 'GDN 1200×628', 'GDN 1200×628')}
+          ${fig(`${img}/campaign-rakuma2409-gdn-500x500.jpg`, 'GDN 500×500', 'GDN 500×500')}
+          ${fig(`${img}/campaign-rakuma2409-story.jpg`, 'IG 限時動態 1080×1920', '限時動態 1080×1920')}
+        </div>
+        <div class="lt-ads lt-ads--3sq">
+          ${fig(`${img}/campaign-rakuma2409-google-600x450.jpg`, 'Google 廣告 600×450', 'Google 600×450')}
+          ${fig(`${img}/campaign-rakuma2409-fb-800.jpg`, 'FB 廣告 800×800', 'FB 800×800')}
+          ${fig(`${img}/campaign-rakuma2409-reactivate-1040.jpg`, '舊客喚醒 1040×1040', '舊客喚醒 1040×1040')}
+        </div>
+      `, { fill: true })}
+      ${todo('這檔實際放在哪些平台（樂淘站內、Rakuma、Google、FB、IG…）；14 個尺寸是照 Figma 檔數的，要確認有沒有其他尺寸。')}
     `,
   },
   {
-    id: 'system', num: '03', zh: 'Figma 元件化：換一檔活動', toc: 'Figma 元件化', en: 'COMPONENT SYSTEM', long: true,
+    id: 'system', num: '03', zh: 'Figma 元件化：同一檔換平台', toc: 'Figma 元件化', en: 'COMPONENT SYSTEM', long: true,
     content: `
-      ${lead('活動頁與 Banner 共用同一組 Figma 元件：換一檔活動時，換的是主題色、標題與商品，版面與各尺寸的規則不用重做。')}
+      ${lead('同一檔活動也要做給 Funbid：主視覺、活動頁與各尺寸都共用同一組 Figma 元件，版面、配色與角色不動，只換優惠內容與日期寫法，不用整套重做。')}
       ${caseCompare({
-        before: { src: `${img}/campaign-rakuma09-web.jpg`, alt: '9 月初秋特惠主視覺', label: '9 月' },
-        after: { src: `${img}/system-rakuma11-web.jpg`, alt: '11 月迎冬暖購節主視覺', label: '11 月' },
-        caption: '左右拖動比較：同一組版型，9 月與 11 月只換主題色、標題與商品',
+        before: { src: `${img}/campaign-rakuma2409-web.jpg`, alt: '樂淘版主視覺', label: '樂淘' },
+        after: { src: `${img}/system-funbid2409-web.jpg`, alt: 'Funbid 版主視覺', label: 'Funbid' },
+        caption: '左右拖動比較：同一組元件，樂淘版 5% 現折、Funbid 版 3% OFF，日期也改成當地的寫法',
       })}
       <div class="case-grid case-grid--2 lt-system-pages">
-        ${caseScroll({ src: `${img}/campaign-rakuma09-page.jpg`, alt: '9 月活動頁', caption: '9 月活動頁' })}
-        ${caseScroll({ src: `${img}/system-rakuma11-page.jpg`, alt: '11 月活動頁', caption: '11 月活動頁' })}
-      </div>
-      <div class="lt-ads lt-ads--4">
-        ${fig(`${img}/system-rakuma11-gdn-1200x628.jpg`, '11 月 GDN 1200×628', '11 月 GDN 1200×628')}
-        ${fig(`${img}/system-rakuma11-gdn-900x900.jpg`, '11 月 GDN 900×900', '11 月 GDN 900×900')}
-        ${fig(`${img}/system-rakuma11-story.jpg`, '11 月限時動態', '11 月限時動態')}
-        ${fig(`${img}/system-rakuma11-mobile.jpg`, '11 月手機版主視覺', '11 月手機版主視覺')}
+        ${fig(`${img}/campaign-rakuma2409-fb-800.jpg`, '樂淘版 FB 廣告', '樂淘 FB 800×800')}
+        ${fig(`${img}/system-funbid2409-fb-1200.jpg`, 'Funbid 版 FB／IG 廣告', 'Funbid FB／IG 1200×1200')}
       </div>
       ${caseMedia({ alt: 'Figma 元件截圖：母版與各尺寸的關係', ratio: '16 / 7', caption: 'Figma 元件（母版改了，各尺寸同步更新）' })}
-      ${todo('Figma 元件的截圖（母版 → 各尺寸），以及用元件前後的差別：一檔從幾天縮短成幾天，沒有數字就寫做法。11 月這檔是「備選」，要確認是否上線過。')}
+      ${todo('Figma 元件的截圖（母版 → 各尺寸）；用元件前後，一檔從幾天縮短成幾天，沒有數字就寫做法；Funbid 是哪個市場的站。')}
     `,
   },
   {
@@ -205,7 +210,7 @@ document.querySelector('#app').innerHTML = `
     ${caseHero({
       titleZh: '樂淘',
       titleEn: 'LETAO',
-      cover: { src: `${img}/hero-campaigns.jpg`, alt: '樂淘活動視覺：Rakuma 9 月主視覺、限時動態與 11 月 GDN' }, // trial key visual
+      cover: { src: `${img}/hero-campaigns.jpg`, alt: '樂淘活動視覺：Rakuma 2024 年 9 月的主視覺、限時動態與 FB 廣告' }, // trial key visual
       facts: [{ label: '任職', value: '2021.01 – 至今' }, { label: '產業', value: '跨境電商｜海外代標代購' }],
       metaCols: [
         [{ label: '負責項目', value: ['活動視覺｜2021 – 2025', '商品 GDN 模板｜2023 – 2026', '設計還原・前端優化｜2026 – 至今'] }],

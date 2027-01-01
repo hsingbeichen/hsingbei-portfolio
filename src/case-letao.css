@@ -17,6 +17,8 @@
 .lt-ads { display: grid; grid-template-columns: minmax(0, 1200fr) minmax(0, 628fr) minmax(0, 353fr); gap: var(--space-3); align-items: end; }
 .lt-ads--4 { grid-template-columns: minmax(0, 1200fr) minmax(0, 628fr) minmax(0, 353fr) minmax(0, 1365fr); margin-top: var(--space-4); }
 .lt-system-pages { margin-top: var(--space-5); align-items: start; }
+.lt-ads--onsite { grid-template-columns: minmax(0, 1600fr) minmax(0, 634fr) minmax(0, 874fr) minmax(0, 1283fr); } /* fr = width ÷ height, so all four are the same height */
+.lt-ads--3sq { grid-template-columns: minmax(0, 1333fr) minmax(0, 1000fr) minmax(0, 1000fr); margin-top: var(--space-3); }
 .lt-collab { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 .lt-phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
 .lt-list { align-items: start; }
@@ -30,6 +32,11 @@
   .lt-phones { grid-template-columns: 1fr 1fr; }
   .lt-ads { gap: var(--space-2); } /* keeps the desktop proportions: the three sizes stay one row, same height */
   /* four sizes: two rows, each sized by its images' ratios so heights match within the row */
+  .lt-ads--onsite { display: flex; flex-wrap: wrap; }
+  .lt-ads--onsite > :nth-child(1) { width: calc((100% - var(--space-2)) * 1600 / 2234); }
+  .lt-ads--onsite > :nth-child(2) { width: calc((100% - var(--space-2)) * 634 / 2234); }
+  .lt-ads--onsite > :nth-child(3) { width: calc((100% - var(--space-2)) * 874 / 2157); }
+  .lt-ads--onsite > :nth-child(4) { width: calc((100% - var(--space-2)) * 1283 / 2157); }
   .lt-ads--4 { display: flex; flex-wrap: wrap; }
   .lt-ads--4 > :nth-child(1) { width: calc((100% - var(--space-2)) * 1200 / 1828); }
   .lt-ads--4 > :nth-child(2) { width: calc((100% - var(--space-2)) * 628 / 1828); }
